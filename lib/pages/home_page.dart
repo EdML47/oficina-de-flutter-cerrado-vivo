@@ -1,7 +1,13 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:meu_app/pages/especies_page.dart';
 
 class HomePage extends StatelessWidget {
-  const CerradoVivoApp
+  const HomePage({super.key});
+
+  void _abrir(BuildContext context, Widget pagina){
+    Navigator.push(context, MaterialPageRoute(builder: (_) => pagina));
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -13,7 +19,7 @@ class HomePage extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 24),
-              const Icon(Icons.park, size:96, color: Color(0xFF6B8B
+              const Icon(Icons.park, size:96, color: Color(0x00ff6b8b)),
               const SizedBox(height: 16),
               Text(
                 'Conheça o Cerrado e suas espécies!',
@@ -21,6 +27,11 @@ class HomePage extends StatelessWidget {
                 textAlign: TextAlign.center,
               ), // Text
               const Spacer(),
+              FilledButton.icon(
+                onPressed: () => _abrir(context, const EspeciesPage()),
+                icon: const Icon(Icons.search),
+                label: const Text('Explorar Espécies'),
+              )
             ],
           ),
         ),
@@ -28,5 +39,3 @@ class HomePage extends StatelessWidget {
     );
   }
 }
-
-  const HomePage({sup

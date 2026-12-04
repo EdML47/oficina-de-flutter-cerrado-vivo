@@ -13,6 +13,7 @@ class CerradoVivoApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(
           seedColor: Colors.green,
         ),
+        useMaterial3: true,
       ),
       home: const HomePage(),
     );

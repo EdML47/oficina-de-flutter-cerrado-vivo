@@ -5,7 +5,7 @@ import 'package:meu_app/data/especies_data.dart';
 import 'package:meu_app/models/especie.dart';
 import 'package:meu_app/widgets/especie_card.dart';
 
-enum _filtro { todos, fauna, flora }
+enum _Filtro { todos, fauna, flora }
 
 class EspeciesPage extends StatefulWidget {
   const EspeciesPage({super.key});
@@ -20,7 +20,7 @@ class _EspeciesPageState extends State<EspeciesPage> {
   List<Especie> get _lista => switch (_filtro) {
     _Filtro.todos => especiesCerrado,
     _Filtro.fauna =>
-      especiesCerrado.where((e) > e.tipo == tipoEspecie.fauna).toList(),
+      especiesCerrado.where((e) => e.tipo == TipoEspecie.fauna).toList(),
     _Filtro.flora =>
       especiesCerrado.where((e) => e.tipo == TipoEspecie.flora).toList(),
   };
@@ -37,7 +37,7 @@ class _EspeciesPageState extends State<EspeciesPage> {
             segments: const [
               ButtonSegment(value: _Filtro.todos, label: Text('Todos')),
               ButtonSegment(value: _Filtro.flora, label: Text('Flora'),
-              icon: Icon(Icons.exo)),
+              icon: Icon(Icons.eco)),
             ],
             selected: {_filtro},
             onSelectionChanged: (selecionados) {
@@ -48,14 +48,14 @@ class _EspeciesPageState extends State<EspeciesPage> {
           ),
         ),
         Expanded(
-          child: Layoutbuilder(
+          child: LayoutBuilder(
             builder: (context, constrants) {
               // Tablet / Tela larga: grade
               if(constrants.maxWidth >= 600 ){
                 return GridView.builder(
                   padding: const EdgeInsets.all(12),
                   gridDelegate:
-                  const SliverGridDelegateWithMaxCrossAxisEstent(
+                  const SliverGridDelegateWithMaxCrossAxisExtent(
                     maxCrossAxisExtent: 320,
                     childAspectRatio: 3,
                   ),
@@ -71,7 +71,8 @@ class _EspeciesPageState extends State<EspeciesPage> {
             },
           ),
         ),
-      ],
-    )
+        ],
+      )
+    );
   }
 }
