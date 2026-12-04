@@ -6,7 +6,7 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(title: const Text('Cerrado Vivo')),
-      body: SafeAtea(
+      body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -17,8 +17,8 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 16),
               Text(
                 'Conheça o Cerrado e suas espécies!',
-                stye: Theme.of(context).textTheme.headlineSmall,
-                testAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.headlineSmall,
+                textAlign: TextAlign.center,
               ), // Text
               const Spacer(),
             ],

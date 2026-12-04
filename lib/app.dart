@@ -1,17 +1,20 @@
-import 'package:flutter/material.dart';
-import 'package:cerradovivo/screens/home_page.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:meu_app/pages/home_page.dart';
 
-class CerradoVivoApp extends StateslessWidget {
+class CerradoVivoApp extends StatelessWidget {
   const CerradoVivoApp({super.key});
 
-  @overrideWidget build(BuildContext context) {
-    return MaterialApp(actions: title: 'Cerrado Vivo',
-    debugShowCheckedModeBanner: false,
-    theme: ThemedData(
-      colorScheme: ColorScheme.fromSeed(seedColor:const Color(0xFF8D6E36)),
-      useMaterial3: true
-    ), // MaterialApp
-    home: const HomePage(),
-    ); // MaterialApp
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'Cerrado Vivo',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: Colors.green,
+        ),
+      ),
+      home: const HomePage(),
+    );
   }
 }

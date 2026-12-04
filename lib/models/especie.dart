@@ -1,13 +1,11 @@
 enum TipoEspecie{ fauna, flora }
 
-class Especie{
+class Especie {
   final String nome;
   final String nomeCientifico;
   final TipoEspecie tipo;
-  final String status; // IUCN status
+  final String status;
   final String descricao;
-
-  // final - Só pode ser atribuído uma vez.
 
   const Especie({
     required this.nome,
@@ -27,6 +25,7 @@ class Especie{
     'CR' => 'Criticamente em perigo',
     'EW' => 'Extinto na natureza',
     'EX' => 'Extinto',
-    _ => 'Não avaliada',
+    _=> 'Não avaliada', 
   };
+
 }
