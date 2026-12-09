@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:meu_app/models/especie.dart';
-import 'package:meu_app/widgets/status_chip.dart';
+import 'package:cerradovivo/models/especie.dart';
+import 'package:cerradovivo/widgets/status_chip.dart';
 
 class DetalheEspeciePage extends StatelessWidget {
   final Especie especie;

@@ -1,5 +1,6 @@
+import 'package:cerradovivo/pages/novo_avistamento_page.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:meu_app/pages/especies_page.dart';
+import 'package:cerradovivo/pages/especies_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -31,6 +32,11 @@ class HomePage extends StatelessWidget {
                 onPressed: () => _abrir(context, const EspeciesPage()),
                 icon: const Icon(Icons.search),
                 label: const Text('Explorar Espécies'),
+              )
+              const SizedBox(height: 12),
+              FilledButton.tonalIcon(
+                onPressed: () => _abrir(context, const NovoAvistamentoPage()),
+                icon: const Icon(Icons.add )
               )
             ],
           ),

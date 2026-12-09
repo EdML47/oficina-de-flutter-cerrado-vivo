@@ -1,4 +1,4 @@
-import 'package:meu_app/models/especie.dart';
+import 'package:cerradovivo/models/especie.dart';
 
 const List<Especie> especiesCerrado = [
   Especie(

@@ -1,7 +1,7 @@
 
 
 import 'package:material_ui/material_ui.dart';
-import 'package:meu_app/models/especie.dart';
+import 'package:cerradovivo/models/especie.dart';
 
 class StatusChip extends StatelessWidget {
   final Especie especie;

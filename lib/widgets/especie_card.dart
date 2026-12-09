@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:meu_app/models/especie.dart';
-import 'package:meu_app/pages/detalhe_especie_page.dart';
+import 'package:cerradovivo/models/especie.dart';
+import 'package:cerradovivo/pages/detalhe_especie_page.dart';
 
 class EspecieCard extends StatelessWidget {
   final Especie especie;

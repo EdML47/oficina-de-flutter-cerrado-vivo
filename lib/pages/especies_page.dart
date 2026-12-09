@@ -1,9 +1,9 @@
 // especie_page.dart
 
 import 'package:material_ui/material_ui.dart';
-import 'package:meu_app/data/especies_data.dart';
-import 'package:meu_app/models/especie.dart';
-import 'package:meu_app/widgets/especie_card.dart';
+import 'package:cerradovivo/data/especies_data.dart';
+import 'package:cerradovivo/models/especie.dart';
+import 'package:cerradovivo/widgets/especie_card.dart';
 
 enum _Filtro { todos, fauna, flora }
 
