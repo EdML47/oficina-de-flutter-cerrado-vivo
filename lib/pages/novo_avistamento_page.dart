@@ -15,24 +15,57 @@ class NovoAvistamentoPage extends StatefulWidget {
 class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
   final _formKey = GlobalKey<FormState>();
   final _localController = TextEditingController();
+  final _dataController = TextEditingController();
   Especie? _especie;
+  DateTime? _data;
   int _quantidade = 1;
+
+  static final _primeiraData = DateTime(2000);
 
   @override
   void dispose() {
     _localController.dispose();
+    _dataController.dispose();
     super.dispose();
+  }
+
+  String _formatarData(DateTime d) {
+    String dois(int n) => n.toString().padLeft(2, '0');
+    return '${dois(d.day)}/${dois(d.month)}/${d.year}';
+  }
+
+  Future<void> _selecionarData() async {
+    final hoje = DateTime.now();
+    final escolhida = await showDatePicker(
+      context: context,
+      initialDate: _data ?? hoje,
+      firstDate: _primeiraData,
+      lastDate: hoje,
+      helpText: 'Data do avistamento',
+    );
+
+    if (escolhida == null || !mounted) return;
+
+    setState(() {
+      _data = escolhida;
+      _dataController.text = _formatarData(escolhida);
+    });
   }
 
   void _salvar() {
     if (!_formKey.currentState!.validate()) return;
+
+    // Combina o dia escolhido com o horário atual, já que o app
+    // também exibe hora e minuto em Avistamento.dataFormatada.
+    final agora = DateTime.now();
+    final dia = _data!;
 
     context.read<AvistamentoProvider>().adicionar(
           Avistamento(
             especie: _especie!,
             local: _localController.text.trim(),
             quantidade: _quantidade,
-            data: DateTime.now(),
+            data: DateTime(dia.year, dia.month, dia.day, agora.hour, agora.minute),
           ),
         );
 
@@ -75,6 +108,30 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
               validator: (value) => value == null || value.trim().length < 3
                   ? 'Informe o local (mínimo 3 caracteres)'
                   : null,
+            ),
+            const SizedBox(height: 16),
+            TextFormField(
+              controller: _dataController,
+              readOnly: true,
+              onTap: _selecionarData,
+              autovalidateMode: AutovalidateMode.onUserInteraction,
+              decoration: const InputDecoration(
+                labelText: 'Data do avistamento',
+                hintText: 'dd/mm/aaaa',
+                border: OutlineInputBorder(),
+                suffixIcon: Icon(Icons.calendar_today),
+              ),
+              validator: (_) {
+                final data = _data;
+                if (data == null) return 'Selecione a data do avistamento';
+                if (data.isBefore(_primeiraData)) {
+                  return 'Data muito antiga';
+                }
+                if (data.isAfter(DateUtils.dateOnly(DateTime.now()))) {
+                  return 'A data não pode ser no futuro';
+                }
+                return null;
+              },
             ),
             const SizedBox(height: 16),
             Row(
