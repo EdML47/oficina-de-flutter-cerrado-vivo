@@ -55,8 +55,6 @@ class _NovoAvistamentoPageState extends State<NovoAvistamentoPage> {
   void _salvar() {
     if (!_formKey.currentState!.validate()) return;
 
-    // Combina o dia escolhido com o horário atual, já que o app
-    // também exibe hora e minuto em Avistamento.dataFormatada.
     final agora = DateTime.now();
     final dia = _data!;
 
