@@ -7,9 +7,8 @@ class Avistamento {
   final String local;
   final int quantidade;
   final DateTime data;
-}
 
-Avistamento({
+  Avistamento({
   required this.especie,
   required this.local,
   required this.quantidade,
@@ -20,5 +19,6 @@ String get dataFormatada {
   String dois (int n) => n.toString().padLeft(2, '0');
 
   return '${dois(data.day)}/${dois(data.month)}/${data.year} '
-    '${dois(data.hour):${dois(data.minute)}}';
+    '${dois(data.hour)}:${dois(data.minute)}}';
+}
 }

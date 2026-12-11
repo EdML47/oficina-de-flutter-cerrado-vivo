@@ -1,6 +1,8 @@
 import 'package:cerradovivo/pages/novo_avistamento_page.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:cerradovivo/pages/especies_page.dart';
+import 'pa'
+import 'package:cerradovivo/pages/clima_page.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -37,6 +39,14 @@ class HomePage extends StatelessWidget {
               FilledButton.tonalIcon(
                 onPressed: () => _abrir(context, const NovoAvistamentoPage()),
                 icon: const Icon(Icons.add )
+              ),
+
+
+
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => _abrir(context, const ClimaPage()),
+                icon: const Icon(Icons.),
               )
             ],
           ),
