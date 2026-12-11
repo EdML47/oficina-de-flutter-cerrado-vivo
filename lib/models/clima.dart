@@ -7,7 +7,7 @@ class Clima {
   Clima({
     required this.temperatura,
     required this.umidade
-  })
+  });
 
   factory Clima.fromJson(Map<String, dynamic> json) {
       final atual = json['current'] as Map<String, dynamic>;

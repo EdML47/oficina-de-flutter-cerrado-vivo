@@ -1,10 +1,8 @@
-
-
 import 'package:material_ui/material_ui.dart';
 import 'package:cerradovivo/models/clima.dart';
 import 'package:cerradovivo/services/clima_service.dart';
 
-class CimaPage extends StatefulWidget {
+class ClimaPage extends StatefulWidget {
   const ClimaPage({super.key});
 
   @override
@@ -16,7 +14,7 @@ class _ClimaPageState extends State<ClimaPage> {
   late Future<Clima> _future;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     _future = _service.buscar();
   }
@@ -25,10 +23,11 @@ class _ClimaPageState extends State<ClimaPage> {
     _future = _service.buscar();
   });
 
-  (String, Color) _alerta(int u){
-    if (u < 12) return ('Emergencia: umidade crítica', Colors.red);
-    if (u < 20) return ('Alerta: evite atividades físicas', Colors.deepOrange);
-    if (u < 12) return ('Atenção: hidrate-se', Colors.orange);
+  // Faixas de referência - Defesa civil - Período Seco
+  (String, Color) _alerta(int u) {
+    if (u < 12) return ('Emergência: umidade crítica', Colors.red);
+    if (u < 20) return ('Alerta: evite atividades físicas', Colors.orange);
+    if (u < 30) return ('Atenção: hidrate-se', Colors.orange);
     return ('Umidade adequada', Colors.green);
   }
 
@@ -36,20 +35,20 @@ class _ClimaPageState extends State<ClimaPage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Clima no Cerrado'),
+        title: const Text('Clima do Cerrado'),
         actions: [
           IconButton(
             tooltip: 'Atualizar',
-            onPressed: _recarregar,
-            icon: const Icon(Icons.refresh)
+            onPressed: recarregar,
+            icon: const Icon(Icons.refresh),
           ),
         ],
       ),
-      body: FutureBuilder<Clima> (
+      body: FutureBuilder<Clima>(
         future: _future,
-        builder: (context, snap){
+        builder: (context, snap) {
           // 1 - Carregando
-          if(snap.connectionState == ConnectionState.waiting){
+          if (snap.connectionState == ConnectionState.waiting) {
             return const Center(child: CircularProgressIndicator());
           }
           // 2 - Erro
@@ -60,11 +59,11 @@ class _ClimaPageState extends State<ClimaPage> {
                 children: [
                   const Icon(Icons.cloud_off, size: 48),
                   const SizedBox(height: 8),
-                  const Text('Não foi possível carregar os dados'),
+                  const Text('Não foi possível carregar os dados.'),
                   TextButton(
-                    onPressed: _recarregar,
+                    onPressed: recarregar,
                     child: const Text('Tentar novamente'),
-                  )
+                  ),
                 ],
               ),
             );
@@ -79,24 +78,24 @@ class _ClimaPageState extends State<ClimaPage> {
                 Icon(Icons.water_drop, size: 64, color: cor),
                 Text(
                   '${c.umidade}%',
-                  style: Theme.of(context).textTheme.displayMedium
-                  ),
-                  Text(
-                    'Umidade relativa - '
-                    '${c.temperatura.toStringAsFixed(1)} °C',
-                  ),
-                  const SizedBox(height: 16),
-                  Chip(
-                    label: Text(mensagem),
-                    backgroundColor: cor.withValues(alpha: 0.15),
-                  ),
-                  const SizedBox(height: 8),
-                  const Text('Local: Brasília-DF'),
+                  style: Theme.of(context).textTheme.displayMedium,
+                ),
+                Text(
+                  'Umidade relativa - '
+                  '${c.temperatura.toStringAsFixed(1)} °C',
+                ),
+                const SizedBox(height: 16),
+                Chip(
+                  label: Text(mensagem),
+                  backgroundColor: cor.withValues(alpha: 0.15),
+                ),
+                const SizedBox(height: 8),
+                const Text('Local: Brasília-DF'),
               ],
             ),
           );
         },
-      )
+      ),
     );
   }
 }
